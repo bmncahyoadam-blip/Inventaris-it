@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B7A75">
+<title>Inventaris Perangkat IT</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{--bg:#F1F4F6;--card:#fff;--ink:#14222E;--mut:#5B6B78;--line:#D5DDE3;--acc:#0B7A75;--accfg:#fff;--tag:#FFE9B0;--tagfg:#5A3E00;--bad:#B3261E;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F171D;--card:#18232B;--ink:#E7EEF2;--mut:#93A4B0;--line:#2A3A45;--acc:#3CC0B8;--accfg:#06201E;--tag:#4A3A10;--tagfg:#FFE3A0;--bad:#FF8A80}}
+:root[data-theme="dark"]{--bg:#0F171D;--card:#18232B;--ink:#E7EEF2;--mut:#93A4B0;--line:#2A3A45;--acc:#3CC0B8;--accfg:#06201E;--tag:#4A3A10;--tagfg:#FFE3A0;--bad:#FF8A80}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "IBM Plex Sans",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 96px}
+h1{font-size:22px;margin:4px 0 2px;font-weight:600}
+.sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.btn{border:0;border-radius:8px;padding:11px 16px;background:var(--acc);color:var(--accfg);font-weight:600;cursor:pointer}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.bad{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 12px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 12px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+.item{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px;cursor:pointer;width:100%;text-align:left}
+.th{flex:none;width:68px;height:68px;border-radius:8px;background:var(--bg);object-fit:cover;display:grid;place-items:center;color:var(--mut);font-size:12px}
+.code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;background:var(--tag);color:var(--tagfg);padding:2px 7px;border-radius:4px;display:inline-block}
+.nm{font-weight:600;margin:3px 0 1px}
+.meta{color:var(--mut);font-size:14px}
+.empty{text-align:center;color:var(--mut);padding:40px 12px}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 2px 10px rgba(0,0,0,.25);padding:14px 20px;border-radius:28px}
+.sheet{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:20;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.sheet[hidden]{display:none}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.top h2{margin:0;font-size:19px;flex:1}
+label{display:block;font-size:14px;font-weight:500;margin:14px 0 5px}
+.row{display:flex;gap:8px}
+.photo{width:100%;aspect-ratio:4/3;border:1px dashed var(--line);border-radius:10px;background:var(--card) center/cover no-repeat;display:grid;place-items:center;color:var(--mut);cursor:pointer;text-align:center}
+.pv{background:var(--tag);color:var(--tagfg);border-radius:8px;padding:10px 12px;margin-top:14px;font-size:14px}
+.pv b{font-family:"IBM Plex Mono",monospace;font-size:17px}
+.note{font-size:13px;color:var(--mut);margin-top:6px}
+dl{margin:0}dt{color:var(--mut);font-size:13px;margin-top:12px}dd{margin:2px 0 0}
+.big{width:100%;border-radius:10px;margin-bottom:8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:20px;font-size:14px;z-index:40}
+</style>
+</head>
+<body>
+<div class="wrap" id="home">
+  <h1>Inventaris Perangkat IT</h1>
+  <p class="sub" id="count"></p>
+  <input id="q" type="search" placeholder="Cari kode, nama, lokasi, penanggung jawab">
+  <div class="chips" id="chips"></div>
+  <div id="list"></div>
+  <div class="row" style="margin-top:8px"><button class="btn sec" id="exp" style="flex:1">Salin data CSV</button><button class="btn sec" id="sync" style="flex:1">Google Sheets</button></div>
+</div>
+<button class="btn fab" id="add">+ Tambah perangkat</button>
+
+<div class="sheet" id="form" hidden><div class="wrap">
+  <div class="top"><button class="btn sec" id="fx">Batal</button><h2 id="ft">Perangkat baru</h2></div>
+  <div class="photo" id="ph"><span>Ketuk untuk memotret perangkat</span></div>
+  <input type="file" id="file" accept="image/*" capture="environment" hidden>
+  <label for="jn">Jenis perangkat</label>
+  <div class="row"><select id="jn"></select><button class="btn sec" id="nt" style="flex:none">+ Jenis</button></div>
+  <div class="pv">Kode inventaris: <b id="kd">-</b></div>
+  <label for="nama">Nama / merek / model</label>
+  <input id="nama" placeholder="Contoh: Lenovo ThinkPad E14">
+  <label for="sn">Nomor seri (opsional)</label>
+  <input id="sn">
+  <label for="lok">Lokasi (gedung / ruangan)</label>
+  <input id="lok" placeholder="Contoh: Gedung A, Lantai 2, Ruang Server">
+  <div class="row" style="margin-top:8px"><button class="btn sec" id="gps" style="flex:1">Tandai lokasi GPS</button></div>
+  <div class="note" id="gpsn">Koordinat belum ditandai.</div>
+  <label for="kon">Kondisi</label>
+  <select id="kon"><option>Baik</option><option>Perlu perbaikan</option><option>Rusak</option><option>Tidak dipakai</option></select>
+  <label for="ket">Keterangan</label>
+  <textarea id="ket" placeholder="Spesifikasi, catatan, aksesori, dll."></textarea>
+  <label for="pic">Penanggung jawab</label>
+  <input id="pic" placeholder="Nama pegawai / unit">
+  <div class="row" style="margin-top:20px"><button class="btn" id="sv" style="flex:1">Simpan perangkat</button></div>
+</div></div>
+
+<div class="sheet" id="set" hidden><div class="wrap">
+  <div class="top"><button class="btn sec" id="sx">Tutup</button><h2>Google Sheets</h2></div>
+  <label for="url">URL Web App Apps Script</label>
+  <input id="url" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+  <div class="note">Setiap perangkat yang disimpan, diubah, atau dihapus otomatis dikirim ke spreadsheet. Foto diunggah ke Google Drive dan tautannya masuk ke kolom Foto.</div>
+  <div class="row" style="margin-top:16px"><button class="btn" id="su" style="flex:1">Simpan URL</button><button class="btn sec" id="sa" style="flex:1">Kirim semua data</button></div>
+</div></div>
+<div class="sheet" id="det" hidden><div class="wrap" id="dc"></div></div>
+<div class="toast" id="ts" hidden></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const DEF=[["Laptop","LPT"],["PC Desktop","PCD"],["Monitor","MON"],["Printer","PRN"],["Switch","SWT"],["Router","RTR"],["Access Point","APT"],["Server","SRV"],["UPS","UPS"],["CCTV","CTV"],["Lainnya","LNY"]];
+let items=[],types=DEF.map(t=>({n:t[0],p:t[1]})),filt="",cur=null,photo="",geo=null;
+function load(){try{const a=localStorage.getItem("inv_items"),b=localStorage.getItem("inv_types");if(a)items=JSON.parse(a);if(b)types=JSON.parse(b)}catch(e){}}
+function save(){try{localStorage.setItem("inv_items",JSON.stringify(items));localStorage.setItem("inv_types",JSON.stringify(types))}catch(e){toast("Penyimpanan penuh. Salin data CSV lalu hapus data lama.")}}
+function toast(m){const t=$("ts");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2800)}
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function nextCode(p){const y=new Date().getFullYear(),pre=p+"-"+y+"-";let n=items.filter(i=>i.kode.startsWith(pre)).length+1;while(items.some(i=>i.kode===pre+String(n).padStart(3,"0")))n++;return pre+String(n).padStart(3,"0")}
+function render(){
+  $("count").textContent=items.length+" perangkat tercatat";
+  const names=["Semua"].concat(types.filter(t=>items.some(i=>i.jenis===t.n)).map(t=>t.n));
+  $("chips").innerHTML=names.map(n=>`<button class="chip ${(filt||"Semua")===n?"on":""}" data-f="${esc(n)}">${esc(n)}</button>`).join("");
+  const q=$("q").value.toLowerCase();
+  const r=items.filter(i=>(!filt||i.jenis===filt)&&(i.kode+i.nama+i.lokasi+i.pic+i.sn).toLowerCase().includes(q)).sort((a,b)=>b.dibuat-a.dibuat);
+  $("list").innerHTML=r.length?r.map(i=>`<button class="item" data-id="${i.id}">${i.foto?`<img class="th" src="${i.foto}" alt="">`:`<div class="th">Tanpa foto</div>`}<div style="min-width:0"><span class="code">${esc(i.kode)}</span><div class="nm">${esc(i.nama)}</div><div class="meta">${esc(i.lokasi)||"Lokasi belum diisi"}</div><div class="meta">PJ: ${esc(i.pic)||"-"}</div></div></button>`).join(""):`<div class="empty">${items.length?"Tidak ada perangkat yang cocok.":"Belum ada perangkat. Ketuk Tambah perangkat untuk mencatat yang pertama."}</div>`;
+}
+function fillTypes(sel){$("jn").innerHTML=types.map(t=>`<option value="${esc(t.n)}">${esc(t.n)} (${esc(t.p)})</option>`).join("");if(sel)$("jn").value=sel;upCode()}
+function pref(){const t=types.find(t=>t.n===$("jn").value);return t?t.p:"XXX"}
+function upCode(){$("kd").textContent=cur?cur.kode:nextCode(pref())}
+function openForm(it){
+  cur=it||null;photo=it?it.foto:"";geo=it?it.geo:null;
+  $("ft").textContent=it?"Ubah perangkat":"Perangkat baru";
+  fillTypes(it&&it.jenis);
+  $("nama").value=it?it.nama:"";$("sn").value=it?it.sn:"";$("lok").value=it?it.lokasi:"";
+  $("kon").value=it?it.kondisi:"Baik";$("ket").value=it?it.ket:"";$("pic").value=it?it.pic:"";
+  setPh();setGeo();upCode();$("form").hidden=false;$("form").scrollTop=0;
+}
+function setPh(){const p=$("ph");p.style.backgroundImage=photo?`url(${photo})`:"";p.innerHTML=photo?"":"<span>Ketuk untuk memotret perangkat</span>"}
+function setGeo(){$("gpsn").textContent=geo?`Koordinat: ${geo.lat.toFixed(5)}, ${geo.lng.toFixed(5)}`:"Koordinat belum ditandai."}
+function compress(file){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.65))};im.onerror=()=>res("");im.src=r.result};r.onerror=()=>res("");r.readAsDataURL(file)})}
+function show(id){const i=items.find(x=>x.id===id);if(!i)return;
+  $("dc").innerHTML=`<div class="top"><button class="btn sec" id="dx">Tutup</button><h2>Detail perangkat</h2></div>
+  ${i.foto?`<img class="big" src="${i.foto}" alt="Foto ${esc(i.nama)}">`:""}
+  <span class="code">${esc(i.kode)}</span><h2 style="margin:6px 0 0">${esc(i.nama)}</h2>
+  <dl><dt>Jenis</dt><dd>${esc(i.jenis)}</dd><dt>Nomor seri</dt><dd>${esc(i.sn)||"-"}</dd><dt>Lokasi</dt><dd>${esc(i.lokasi)||"-"}${i.geo?`<br><a href="https://www.google.com/maps?q=${i.geo.lat},${i.geo.lng}" target="_blank" rel="noopener" style="color:var(--acc)">Buka di peta (${i.geo.lat.toFixed(5)}, ${i.geo.lng.toFixed(5)})</a>`:""}</dd><dt>Kondisi</dt><dd>${esc(i.kondisi)}</dd><dt>Keterangan</dt><dd>${esc(i.ket)||"-"}</dd><dt>Penanggung jawab</dt><dd>${esc(i.pic)||"-"}</dd><dt>Dicatat</dt><dd>${new Date(i.dibuat).toLocaleString("id-ID")}</dd></dl>
+  <div class="row" style="margin-top:22px"><button class="btn" id="de" style="flex:1">Ubah</button><button class="btn bad" id="dd" style="flex:1">Hapus</button></div>`;
+  $("det").hidden=false;$("det").scrollTop=0;
+  $("dx").onclick=()=>$("det").hidden=true;
+  $("de").onclick=()=>{$("det").hidden=true;openForm(i)};
+  $("dd").onclick=function(){if(this.dataset.s){items=items.filter(x=>x.id!==id);save();push({action:"delete",kode:i.kode});$("det").hidden=true;render();toast("Perangkat dihapus")}else{this.dataset.s=1;this.textContent="Ketuk lagi untuk hapus"}};
+}
+$("add").onclick=()=>openForm();
+$("fx").onclick=()=>$("form").hidden=true;
+$("ph").onclick=()=>$("file").click();
+$("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;photo=await compress(f);setPh();e.target.value=""};
+$("jn").onchange=upCode;
+$("nt").onclick=()=>{const n=(prompt("Nama jenis baru (contoh: Proyektor)")||"").trim();if(!n)return;if(types.some(t=>t.n.toLowerCase()===n.toLowerCase())){toast("Jenis sudah ada");return}
+  let p=(prompt("Kode jenis, 3 huruf (contoh: PRJ)",n.slice(0,3).toUpperCase())||"").trim().toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,4);if(!p)return;
+  types.push({n,p});save();fillTypes(n)};
+$("gps").onclick=()=>{if(!navigator.geolocation){toast("GPS tidak tersedia. Isi lokasi secara manual.");return}
+  $("gpsn").textContent="Mencari lokasi...";
+  navigator.geolocation.getCurrentPosition(p=>{geo={lat:p.coords.latitude,lng:p.coords.longitude};setGeo();toast("Lokasi GPS ditandai")},()=>{setGeo();toast("Izin GPS ditolak atau tidak tersedia. Isi lokasi secara manual.")},{enableHighAccuracy:true,timeout:15000})};
+$("sv").onclick=()=>{const nama=$("nama").value.trim();if(!nama){toast("Isi nama perangkat dulu");$("nama").focus();return}
+  const d={jenis:$("jn").value,nama,sn:$("sn").value.trim(),lokasi:$("lok").value.trim(),geo,kondisi:$("kon").value,ket:$("ket").value.trim(),pic:$("pic").value.trim(),foto:photo};
+  if(cur){Object.assign(cur,d)}else{items.push(Object.assign({id:"i"+Date.now(),kode:nextCode(pref()),dibuat:Date.now()},d))}
+  save();$("form").hidden=true;render();toast("Perangkat disimpan");
+  if(url){const it=cur||items[items.length-1];push({action:"upsert",item:it}).then(ok=>toast(ok?"Terkirim ke Google Sheets":"Gagal kirim. Gunakan Kirim semua data nanti."))}};
+$("list").onclick=e=>{const b=e.target.closest(".item");if(b)show(b.dataset.id)};
+$("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;filt=b.dataset.f==="Semua"?"":b.dataset.f;render()};
+$("q").oninput=render;
+$("exp").onclick=async()=>{
+  const h=["Kode","Jenis","Nama","No Seri","Lokasi","Latitude","Longitude","Kondisi","Keterangan","Penanggung Jawab","Dicatat"];
+  const c=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+  const csv=[h.map(c).join(",")].concat(items.map(i=>[i.kode,i.jenis,i.nama,i.sn,i.lokasi,i.geo?i.geo.lat:"",i.geo?i.geo.lng:"",i.kondisi,i.ket,i.pic,new Date(i.dibuat).toISOString()].map(c).join(","))).join("\n");
+  try{await navigator.clipboard.writeText(csv);toast("Data CSV disalin. Tempel ke Excel atau Sheets.")}catch(e){toast("Gagal menyalin data")}};
+let url="";try{url=localStorage.getItem("inv_url")||""}catch(e){}
+async function push(d){if(!url)return false;try{await fetch(url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)});return true}catch(e){return false}}
+$("sync").onclick=()=>{$("url").value=url;$("set").hidden=false};
+$("sx").onclick=()=>$("set").hidden=true;
+$("su").onclick=()=>{url=$("url").value.trim();try{localStorage.setItem("inv_url",url)}catch(e){}toast(url?"URL tersimpan":"URL dihapus");$("set").hidden=true};
+$("sa").onclick=async()=>{if(!url){toast("Isi dan simpan URL dulu");return}
+  for(let n=0;n<items.length;n++){toast("Mengirim "+(n+1)+" dari "+items.length+"...");if(!(await push({action:"upsert",item:items[n]}))){toast("Gagal kirim. Periksa koneksi dan URL.");return}await new Promise(r=>setTimeout(r,700))}
+  toast("Semua data terkirim")};
+load();render();
+</script>
+</body>
+</html>
