@@ -57,46 +57,11 @@ dl{margin:0}dt{color:var(--mut);font-size:13px;margin-top:12px}dd{margin:2px 0 0
 .err{color:var(--bad);font-size:14px;min-height:20px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:20px;font-size:14px;z-index:40;max-width:90vw;text-align:center}
 
-:root{--hd:#273241;--hdfg:#EEF2F6;--hdmut:#A9B7C4}
-@media (prefers-color-scheme:dark){:root{--hd:#1B2933}}
-.av{flex:none;border-radius:50%;background:var(--acc);color:var(--accfg);display:grid;place-items:center;font-weight:600}
-.hd{position:sticky;top:0;z-index:5;margin:calc(-16px - env(safe-area-inset-top,0px)) -16px 14px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:var(--bg)}
-.hd-bar{display:flex;align-items:center;gap:16px;background:var(--hd);color:var(--hdfg);border-radius:14px;padding:8px 10px 8px 14px;box-shadow:0 2px 10px rgba(20,34,46,.18)}
-.hd-brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;min-width:0}
-.hd-brand img{flex:none;width:36px;height:36px;object-fit:contain;padding:3px;background:#fff;border-radius:8px}
-.hd-brand span{display:flex;flex-direction:column;min-width:0;line-height:1.2}
-.hd-brand b{font-size:12.5px;letter-spacing:.05em}
-.hd-brand small{font-size:11px;color:var(--hdmut)}
-.hd-nav{flex:1;display:flex;justify-content:center;gap:22px}
-.hd-nav a{color:var(--hdmut);text-decoration:none;font-size:14px;padding:6px 2px}
-.hd-nav a:hover,.hd-nav a:focus-visible{color:var(--hdfg)}
-.hd-nav a.on{color:var(--hdfg);border-bottom:2px solid var(--acc)}
-.hd-user{display:flex;align-items:center;gap:10px;margin-left:auto;flex:none}
-.hd .av{width:34px;height:34px;font-size:14px}
-.hd-who{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2;min-width:0}
-.hd-who b{font-size:13px;max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hd .role{font-size:11px;padding:1px 7px;margin:2px 0 0}
-.hd-out{border:0;border-radius:8px;padding:8px 14px;background:var(--acc);color:var(--accfg);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
-@media (max-width:640px){.hd-nav,.hd-who,.hd-brand small{display:none}.hd-brand b{font-size:11px}}
-
 </style>
 </head>
 <body>
 <div class="wrap" id="home">
-  <header class="hd">
-  <div class="hd-bar">
-    <a class="hd-brand" href="../">
-      <img src="../logo.png" alt="Logo Kemenimipas">
-      <span><b>RUTAN KELAS IIB PANDEGLANG</b><small>Inventaris IT</small></span>
-    </a>
-    <nav class="hd-nav"><a href="../">Portal</a><a class="on" href="#">Inventaris</a></nav>
-    <div class="hd-user">
-      <div class="av" id="av"></div>
-      <div class="hd-who"><b id="who"></b><span class="role" id="role" hidden></span></div>
-      <button class="hd-out" id="out">Keluar</button>
-    </div>
-  </div>
-</header>
+<div id="app-header" data-app="Inventaris IT" data-active="inventaris"></div>
   <h1>Inventaris Perangkat IT</h1>
   <p class="sub" id="count">Memuat data...</p>
   <div class="tools">
@@ -147,6 +112,7 @@ dl{margin:0}dt{color:var(--mut);font-size:13px;margin-top:12px}dd{margin:2px 0 0
 </div></div>
 <div class="toast" id="ts" hidden></div>
 
+<script src="../shared/header.js"></script>
 <script>
 const CONFIG={clientId:"438829490752-a6jeuc33bdt8e0eigbh3aepd1jrnfkco.apps.googleusercontent.com",api:"https://script.google.com/macros/s/AKfycbx64oT2d5bFxSBXP7I1wH3plq9SBkLNs_HbNPFCZ-dA-R8qBlAtZdWrcdTMO9ZKJswdPg/exec"};
 const KEY="portal_cred";
