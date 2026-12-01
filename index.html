@@ -176,8 +176,12 @@ $("pull").onclick=async()=>{
   if(!url){toast("Isi dan simpan URL Google Sheets dulu");return}
   toast("Mengambil data...");
   try{
-    const r=await fetch(url+(url.includes("?")?"&":"?")+"action=list&token="+encodeURIComponent(token));
-    const j=await r.json();
+    let r;
+    try{r=await fetch(url+(url.includes("?")?"&":"?")+"action=list&token="+encodeURIComponent(token))}
+    catch(e){toast("Tidak bisa terhubung. Pastikan URL berakhiran /exec dan akses deployment: Siapa saja.");return}
+    const t=await r.text();let j;
+    try{j=JSON.parse(t)}
+    catch(e){toast(t.includes("Inventaris IT aktif")?"Skrip masih versi lama. Deploy Versi baru di Apps Script.":"Respons bukan data. Periksa URL dan akses Siapa saja.");return}
     if(j.error){toast("Ditolak: "+j.error);return}
     let baru=0,upd=0;
     (j.items||[]).forEach((s,n)=>{
@@ -193,7 +197,7 @@ $("pull").onclick=async()=>{
       else{items.push(Object.assign({id:"i"+Date.now()+n,kode:String(s.kode),dibuat:s.dibuat||Date.now(),foto:th},f));baru++}
     });
     save();render();toast(baru+" baru, "+upd+" diperbarui dari Sheets");
-  }catch(e){toast("Gagal mengambil data. Periksa URL, token, dan deployment skrip.")}
+  }catch(e){toast("Gagal memproses data: "+(e&&e.message||e))}
 };
 load();render();
 </script>
