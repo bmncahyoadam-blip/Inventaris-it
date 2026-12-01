@@ -114,7 +114,7 @@ function render(){
 }
 function fillTypes(sel){$("jn").innerHTML=types.map(t=>`<option value="${esc(t.n)}">${esc(t.n)} (${esc(t.p)})</option>`).join("");if(sel)$("jn").value=sel;upCode()}
 function pref(){const t=types.find(t=>t.n===$("jn").value);return t?t.p:"XXX"}
-function upCode(){$("kd").textContent=cur?cur.kode:nextCode(pref())}
+function upCode(){$("kd").textContent=cur&&cur.jenis===$("jn").value?cur.kode:nextCode(pref())}
 function openForm(it){
   cur=it||null;photo=it?it.foto:"";geo=it?it.geo:null;
   $("ft").textContent=it?"Ubah perangkat":"Perangkat baru";
@@ -149,10 +149,10 @@ $("gps").onclick=()=>{if(!navigator.geolocation){toast("GPS tidak tersedia. Isi 
   $("gpsn").textContent="Mencari lokasi...";
   navigator.geolocation.getCurrentPosition(p=>{geo={lat:p.coords.latitude,lng:p.coords.longitude};setGeo();toast("Lokasi GPS ditandai")},()=>{setGeo();toast("Izin GPS ditolak atau tidak tersedia. Isi lokasi secara manual.")},{enableHighAccuracy:true,timeout:15000})};
 $("sv").onclick=()=>{const nama=$("nama").value.trim();if(!nama){toast("Isi nama perangkat dulu");$("nama").focus();return}
-  const d={jenis:$("jn").value,nama,sn:$("sn").value.trim(),lokasi:$("lok").value.trim(),geo,kondisi:$("kon").value,ket:$("ket").value.trim(),pic:$("pic").value.trim(),foto:photo};
-  if(cur){Object.assign(cur,d)}else{items.push(Object.assign({id:"i"+Date.now(),kode:nextCode(pref()),dibuat:Date.now()},d))}
+  const oldKode=cur&&cur.jenis!==$("jn").value?cur.kode:"";const d={jenis:$("jn").value,nama,sn:$("sn").value.trim(),lokasi:$("lok").value.trim(),geo,kondisi:$("kon").value,ket:$("ket").value.trim(),pic:$("pic").value.trim(),foto:photo};
+  if(cur){if(oldKode)cur.kode=nextCode(pref());Object.assign(cur,d)}else{items.push(Object.assign({id:"i"+Date.now(),kode:nextCode(pref()),dibuat:Date.now()},d))}
   save();$("form").hidden=true;render();toast("Perangkat disimpan");
-  if(url){const it=cur||items[items.length-1];push({action:"upsert",item:it}).then(ok=>toast(ok?"Terkirim ke Google Sheets":"Gagal kirim. Gunakan Kirim semua data nanti."))}};
+  if(url){const it=cur||items[items.length-1];(oldKode?push({action:"delete",kode:oldKode}):Promise.resolve(true)).then(()=>push({action:"upsert",item:it})).then(ok=>toast(ok?"Terkirim ke Google Sheets":"Gagal kirim. Gunakan Kirim semua data nanti."))}};
 $("list").onclick=e=>{const b=e.target.closest(".item");if(b)show(b.dataset.id)};
 $("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;filt=b.dataset.f==="Semua"?"":b.dataset.f;render()};
 $("q").oninput=render;
