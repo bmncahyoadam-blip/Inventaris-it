@@ -1,0 +1,23 @@
+/* Header bersama Portal IT. Dimuat otomatis oleh header.js */
+:root{--hd:#273241;--hdfg:#EEF2F6;--hdmut:#A9B7C4}
+@media (prefers-color-scheme:dark){:root{--hd:#1B2933}}
+html{scroll-padding-top:84px}
+.hd{position:sticky;top:0;z-index:5;margin:calc(-1 * var(--hd-pt,16px) - env(safe-area-inset-top,0px)) -16px 14px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:var(--bg,#F1F4F6)}
+.hd-bar{display:flex;align-items:center;gap:16px;background:var(--hd);color:var(--hdfg);border-radius:14px;padding:8px 10px 8px 14px;box-shadow:0 2px 10px rgba(20,34,46,.18)}
+.hd-brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;min-width:0}
+.hd-brand img{flex:none;width:36px;height:36px;object-fit:contain;padding:3px;background:#fff;border-radius:8px}
+.hd-brand span{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.hd-brand b{font-size:12.5px;letter-spacing:.05em}
+.hd-brand small{font-size:11px;color:var(--hdmut)}
+.hd-nav{flex:1;display:flex;justify-content:center;gap:22px}
+.hd-nav a{color:var(--hdmut);text-decoration:none;font-size:14px;padding:6px 2px;border-bottom:2px solid transparent}
+.hd-nav a:hover,.hd-nav a:focus-visible{color:var(--hdfg)}
+.hd-nav a.on{color:var(--hdfg);border-bottom-color:var(--acc,#0B7A75)}
+.hd-user{display:flex;align-items:center;gap:10px;margin-left:auto;flex:none}
+.hd .av{flex:none;width:34px;height:34px;border-radius:50%;background:var(--acc,#0B7A75);color:var(--accfg,#fff);display:grid;place-items:center;font-size:14px;font-weight:600}
+.hd-who{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2;min-width:0}
+.hd-who b{font-size:13px;max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .role{background:var(--tag,#FFE9B0);color:var(--tagfg,#5A3E00);font-size:11px;padding:1px 7px;border-radius:10px;font-weight:500;margin:2px 0 0}
+.hd .role:empty{display:none}
+.hd-out{border:0;border-radius:8px;padding:8px 14px;background:var(--acc,#0B7A75);color:var(--accfg,#fff);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+@media (max-width:640px){.hd-nav,.hd-who,.hd-brand small{display:none}.hd-brand b{font-size:11px}}
