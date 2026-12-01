@@ -42,6 +42,10 @@ code{background:var(--bg);padding:1px 5px;border-radius:4px}
 .logo-sm{width:32px;height:32px;object-fit:contain}
 .brand span{font-weight:600;font-size:13px;letter-spacing:.04em}
 
+.hdr{position:sticky;top:0;z-index:5;background:var(--bg);margin:calc(-20px - env(safe-area-inset-top,0px)) -16px 18px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 0;border-bottom:1px solid var(--line)}
+.hdr .brand{margin-bottom:10px}
+.hdr .top{border-bottom:0;margin-bottom:0;padding-bottom:12px}
+  
 </style>
 </head>
 <body>
@@ -76,12 +80,14 @@ code{background:var(--bg);padding:1px 5px;border-radius:4px}
 </section>
 
 <section id="v-dash" hidden>
+  <header class="hdr">
   <div class="brand"><img class="logo-sm" src="logo.png" alt="Logo Kemenimipas"><span>RUTAN KELAS IIB PANDEGLANG</span></div>
   <div class="top">
     <div class="av" id="av"></div>
     <div class="who"><b id="who"></b><span class="role" id="role"></span></div>
     <button class="btn sec" id="out">Keluar</button>
   </div>
+  </header>
   <h2 id="hello"></h2>
   <div class="mut">Pilih aplikasi yang ingin dibuka.</div>
   <div class="grid" id="apps"></div>
