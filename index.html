@@ -54,10 +54,11 @@ dl{margin:0}dt{color:var(--mut);font-size:13px;margin-top:12px}dd{margin:2px 0 0
 <div class="wrap" id="home">
   <h1>Inventaris Perangkat IT</h1>
   <p class="sub" id="count"></p>
+  <div class="row" style="flex-wrap:wrap;margin-bottom:14px"><button class="btn" id="pull" style="flex:1 1 auto">Unduh Data</button><button class="btn sec" id="sync" style="flex:1 1 auto">Google Sheets</button><button class="btn sec" id="exp" style="flex:1 1 auto">Salin data CSV</button></div>
   <input id="q" type="search" placeholder="Cari kode, nama, lokasi, penanggung jawab">
   <div class="chips" id="chips"></div>
   <div id="list"></div>
-  <div class="row" style="margin-top:8px"><button class="btn sec" id="exp" style="flex:1">Salin data CSV</button><button class="btn sec" id="sync" style="flex:1">Google Sheets</button></div>
+  
 </div>
 <button class="btn fab" id="add">+ Tambah perangkat</button>
 
@@ -90,6 +91,8 @@ dl{margin:0}dt{color:var(--mut);font-size:13px;margin-top:12px}dd{margin:2px 0 0
   <label for="url">URL Web App Apps Script</label>
   <input id="url" type="url" placeholder="https://script.google.com/macros/s/.../exec">
   <div class="note">Setiap perangkat yang disimpan, diubah, atau dihapus otomatis dikirim ke spreadsheet. Foto diunggah ke Google Drive dan tautannya masuk ke kolom Foto.</div>
+  <label for="tok">Token (opsional)</label>
+  <input id="tok" placeholder="Sama dengan TOKEN di skrip">
   <div class="row" style="margin-top:16px"><button class="btn" id="su" style="flex:1">Simpan URL</button><button class="btn sec" id="sa" style="flex:1">Kirim semua data</button></div>
 </div></div>
 <div class="sheet" id="det" hidden><div class="wrap" id="dc"></div></div>
@@ -161,14 +164,37 @@ $("exp").onclick=async()=>{
   const c=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
   const csv=[h.map(c).join(",")].concat(items.map(i=>[i.kode,i.jenis,i.nama,i.sn,i.lokasi,i.geo?i.geo.lat:"",i.geo?i.geo.lng:"",i.kondisi,i.ket,i.pic,new Date(i.dibuat).toISOString()].map(c).join(","))).join("\n");
   try{await navigator.clipboard.writeText(csv);toast("Data CSV disalin. Tempel ke Excel atau Sheets.")}catch(e){toast("Gagal menyalin data")}};
-let url="";try{url=localStorage.getItem("inv_url")||""}catch(e){}
-async function push(d){if(!url)return false;try{await fetch(url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)});return true}catch(e){return false}}
-$("sync").onclick=()=>{$("url").value=url;$("set").hidden=false};
+let url="",token="";try{url=localStorage.getItem("inv_url")||"";token=localStorage.getItem("inv_tok")||""}catch(e){}
+async function push(d){if(!url)return false;if(d.item&&!String(d.item.foto||"").startsWith("data:"))d={...d,item:{...d.item,foto:""}};try{await fetch(url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({token},d))});return true}catch(e){return false}}
+$("sync").onclick=()=>{$("url").value=url;$("tok").value=token;$("set").hidden=false};
 $("sx").onclick=()=>$("set").hidden=true;
-$("su").onclick=()=>{url=$("url").value.trim();try{localStorage.setItem("inv_url",url)}catch(e){}toast(url?"URL tersimpan":"URL dihapus");$("set").hidden=true};
+$("su").onclick=()=>{url=$("url").value.trim();token=$("tok").value.trim();try{localStorage.setItem("inv_url",url);localStorage.setItem("inv_tok",token)}catch(e){}toast(url?"URL tersimpan":"URL dihapus");$("set").hidden=true};
 $("sa").onclick=async()=>{if(!url){toast("Isi dan simpan URL dulu");return}
   for(let n=0;n<items.length;n++){toast("Mengirim "+(n+1)+" dari "+items.length+"...");if(!(await push({action:"upsert",item:items[n]}))){toast("Gagal kirim. Periksa koneksi dan URL.");return}await new Promise(r=>setTimeout(r,700))}
   toast("Semua data terkirim")};
+$("pull").onclick=async()=>{
+  if(!url){toast("Isi dan simpan URL Google Sheets dulu");return}
+  toast("Mengambil data...");
+  try{
+    const r=await fetch(url+(url.includes("?")?"&":"?")+"action=list&token="+encodeURIComponent(token));
+    const j=await r.json();
+    if(j.error){toast("Ditolak: "+j.error);return}
+    let baru=0,upd=0;
+    (j.items||[]).forEach((s,n)=>{
+      if(!s.kode)return;
+      const jenis=s.jenis||"Lainnya";
+      if(!types.some(t=>t.n===jenis))types.push({n:jenis,p:String(s.kode).split("-")[0].slice(0,4)||"XXX"});
+      const m=String(s.fotoUrl||"").match(/\/d\/([^/?]+)/);
+      const th=m?"https://drive.google.com/thumbnail?id="+m[1]+"&sz=w640":"";
+      const geo=typeof s.lat==="number"&&typeof s.lng==="number"?{lat:s.lat,lng:s.lng}:null;
+      const f={jenis,nama:String(s.nama||""),sn:String(s.sn||""),lokasi:String(s.lokasi||""),geo,kondisi:String(s.kondisi||"Baik"),ket:String(s.ket||""),pic:String(s.pic||"")};
+      const e=items.find(i=>i.kode===String(s.kode));
+      if(e){Object.assign(e,f);if(!e.foto&&th)e.foto=th;upd++}
+      else{items.push(Object.assign({id:"i"+Date.now()+n,kode:String(s.kode),dibuat:s.dibuat||Date.now(),foto:th},f));baru++}
+    });
+    save();render();toast(baru+" baru, "+upd+" diperbarui dari Sheets");
+  }catch(e){toast("Gagal mengambil data. Periksa URL, token, dan deployment skrip.")}
+};
 load();render();
 </script>
 </body>
