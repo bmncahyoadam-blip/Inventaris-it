@@ -63,3 +63,14 @@ dl{margin:0}dt{color:var(--mut);font-size:13px;margin-top:12px}dd{margin:2px 0 0
 .stk i{display:block}
 .lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:6px}
 .lg b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.kon.baik{background:#CDEFD3;color:#14532D}
+.kon.perbaikan{background:#FFF1A8;color:#5C4A00}
+.kon.rusak{background:#FAD1CE;color:#7A1510}
+.kon.nonaktif{background:#E1E5E9;color:#3F4B55}
+@media (prefers-color-scheme:dark){
+.kon.baik{background:#1F4B2B;color:#BDEBC7}
+.kon.perbaikan{background:#5A4F0A;color:#FFF1A8}
+.kon.rusak{background:#5C2420;color:#FFC9C4}
+.kon.nonaktif{background:#33404A;color:#D0D8DE}}
