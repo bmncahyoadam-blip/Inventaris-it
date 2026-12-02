@@ -63,7 +63,7 @@ function render(){
   $("chips").innerHTML=names.map(n=>`<button class="chip ${(filt||"Semua")===n?"on":""}" data-f="${esc(n)}">${esc(n)}</button>`).join("");
   const q=$("q").value.toLowerCase();
   const r=items.filter(i=>(!filt||i.jenis===filt)&&(i.kode+i.nama+i.lokasi+i.pic+i.sn).toLowerCase().includes(q)).sort((a,b)=>b.dibuat-a.dibuat);
-  $("list").innerHTML=r.length?r.map(i=>`<button class="item" data-id="${esc(i.id)}">${i.foto?`<img class="th" loading="lazy" src="${fotoSrc(i.foto)}" alt="">`:`<div class="th">Tanpa foto</div>`}<div style="min-width:0"><span class="code">${esc(i.kode)}</span><div class="nm">${esc(i.nama)}</div><div class="meta">${esc(i.lokasi)||"Lokasi belum diisi"}</div><div class="meta">PJ: ${esc(i.pic)||"-"}</div></div></button>`).join(""):`<div class="empty">${items.length?"Tidak ada perangkat yang cocok.":"Belum ada perangkat. Ketuk Tambah perangkat untuk mencatat yang pertama."}</div>`;
+  $("list").innerHTML=r.length?r.map(i=>`<button class="item" data-id="${esc(i.id)}">${i.foto?`<img class="th" loading="lazy" src="${fotoSrc(i.foto)}" alt="">`:`<div class="th">Tanpa foto</div>`}<div style="min-width:0"><div class="tags"><span class="code">${esc(i.kode)}</span>${konTag(i.kondisi)}</div><div class="nm">${esc(i.nama)}</div><div class="meta">${esc(i.lokasi)||"Lokasi belum diisi"}</div><div class="meta">PJ: ${esc(i.pic)||"-"}</div></div></button>`).join(""):`<div class="empty">${items.length?"Tidak ada perangkat yang cocok.":"Belum ada perangkat. Ketuk Tambah perangkat untuk mencatat yang pertama."}</div>`;
   renderSum();
 }
 
@@ -92,7 +92,7 @@ function show(id){const i=items.find(x=>x.id===id);if(!i)return;
   const peta=(i.lat!==""&&i.lng!=="")?`<br><a href="https://www.google.com/maps?q=${i.lat},${i.lng}" target="_blank" rel="noopener" style="color:var(--acc)">Buka di peta (${Number(i.lat).toFixed(5)}, ${Number(i.lng).toFixed(5)})</a>`:"";
   $("dc").innerHTML=`<div class="top"><button class="btn sec" id="dx">Tutup</button><h2>Detail perangkat</h2></div>
   ${i.foto?`<img class="big" src="${fotoSrc(i.foto)}" alt="Foto ${esc(i.nama)}">`:""}
-  <span class="code">${esc(i.kode)}</span><h2 style="margin:6px 0 0">${esc(i.nama)}</h2>
+  <div class="tags"><span class="code">${esc(i.kode)}</span>${konTag(i.kondisi)}</div><h2 style="margin:6px 0 0">${esc(i.nama)}</h2>
   <dl><dt>Jenis</dt><dd>${esc(i.jenis)}</dd><dt>Nomor seri</dt><dd>${esc(i.sn)||"-"}</dd><dt>Lokasi</dt><dd>${esc(i.lokasi)||"-"}${peta}</dd><dt>Kondisi</dt><dd>${esc(i.kondisi)}</dd><dt>Keterangan</dt><dd>${esc(i.ket)||"-"}</dd><dt>Penanggung jawab</dt><dd>${esc(i.pic)||"-"}</dd><dt>Dicatat</dt><dd>${wkt(i.dibuat)}<br><span class="mut">oleh ${esc(i.dibuatOleh)}</span></dd><dt>Terakhir diubah</dt><dd>${wkt(i.diubah)}<br><span class="mut">oleh ${esc(i.diubahOleh)}</span></dd></dl>
   <div class="row" style="margin-top:22px"><button class="btn" id="de" style="flex:1">Ubah</button>${user.peran==="admin"?'<button class="btn bad" id="dd" style="flex:1">Hapus</button>':""}</div>`;
   $("det").hidden=false;$("det").scrollTop=0;
