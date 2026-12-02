@@ -6,44 +6,7 @@
 <meta name="theme-color" content="#0B7A75">
 <title>Portal IT</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<style>
-:root{--bg:#F1F4F6;--card:#fff;--ink:#14222E;--mut:#5B6B78;--line:#D5DDE3;--acc:#0B7A75;--accfg:#fff;--tag:#FFE9B0;--tagfg:#5A3E00;--bad:#B3261E}
-@media (prefers-color-scheme:dark){:root{--bg:#0F171D;--card:#18232B;--ink:#E7EEF2;--mut:#93A4B0;--line:#2A3A45;--acc:#3CC0B8;--accfg:#06201E;--tag:#4A3A10;--tagfg:#FFE3A0;--bad:#FF8A80}}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
-.wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 22px;text-align:center;margin-top:10vh}
-.box h1{margin:0 0 6px;font-size:24px}
-.mut{color:var(--mut);font-size:14px}
-.btn{border:0;border-radius:8px;padding:11px 16px;background:var(--acc);color:var(--accfg);font:inherit;font-weight:600;cursor:pointer}
-.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
-#gbtn{display:flex;justify-content:center;margin:22px 0 8px;min-height:44px}
-.err{color:var(--bad);font-size:14px;min-height:20px}
-.top{display:flex;align-items:center;gap:10px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:22px}
-.av{flex:none;width:38px;height:38px;border-radius:50%;background:var(--acc);color:var(--accfg);display:grid;place-items:center;font-weight:600}
-.who{flex:1;min-width:0}
-.who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.role{background:var(--tag);color:var(--tagfg);font-size:12px;padding:2px 8px;border-radius:10px;font-weight:500}
-h2{margin:0 0 4px;font-size:22px}
-.grid{display:grid;gap:12px;grid-template-columns:1fr;margin-top:18px}
-@media (min-width:560px){.grid{grid-template-columns:1fr 1fr}}
-.app{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-height:110px}
-a.app:hover,a.app:focus-visible{border-color:var(--acc);outline:none}
-.app.off{opacity:.55}
-.app h3{margin:0 0 4px;font-size:17px}
-.app p{margin:0 0 8px;color:var(--mut);font-size:14px}
-.soon{font-size:12px;font-weight:500;color:var(--mut);border:1px solid var(--line);border-radius:10px;padding:2px 8px}
-code{background:var(--bg);padding:1px 5px;border-radius:4px}
-
-.logo-lg{display:block;width:96px;height:auto;margin:0 auto 10px}
-.inst{font-weight:600;font-size:13px;letter-spacing:.06em;color:var(--mut);margin-bottom:20px}
-.brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.logo-sm{width:32px;height:32px;object-fit:contain}
-.brand span{font-weight:600;font-size:13px;letter-spacing:.04em}
-
-  
-</style>
+<link rel="stylesheet" href="portal/portal.css">
 </head>
 <body>
 <main class="wrap">
@@ -86,76 +49,7 @@ code{background:var(--bg);padding:1px 5px;border-radius:4px}
 </main>
 
 <script src="shared/header.js"></script>
-  
-<script>
-const CONFIG={clientId:"438829490752-a6jeuc33bdt8e0eigbh3aepd1jrnfkco.apps.googleusercontent.com",api:"https://script.google.com/macros/s/AKfycbx64oT2d5bFxSBXP7I1wH3plq9SBkLNs_HbNPFCZ-dA-R8qBlAtZdWrcdTMO9ZKJswdPg/exec"};
-const APPS=[
-  {nama:"Inventaris IT",ket:"Catat perangkat, foto, lokasi, dan penanggung jawab.",href:"inventaris/",peran:["admin","teknisi"]},
-  {nama:"Laporan Gangguan",ket:"Laporan Gangguan IT",href:"",peran:["admin","teknisi","pelapor"],segera:true}
-];
-const ROLE={admin:"Admin",teknisi:"Teknisi",pelapor:"Pelapor"};
-const KEY="portal_cred";
-const $=id=>document.getElementById(id);
-const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function show(id){["load","cfg","login","denied","err","dash"].forEach(v=>$("v-"+v).hidden=v!==id)}
-function jwt(t){try{const b=t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");return JSON.parse(decodeURIComponent(atob(b).split("").map(c=>"%"+("00"+c.charCodeAt(0).toString(16)).slice(-2)).join("")))}catch(e){return null}}
-function getCred(){try{const c=localStorage.getItem(KEY),p=c&&jwt(c);if(p&&p.exp*1000>Date.now()+120000)return c;localStorage.removeItem(KEY)}catch(e){}return ""}
-function setCred(c){try{localStorage.setItem(KEY,c)}catch(e){}}
-function clearCred(){try{localStorage.removeItem(KEY)}catch(e){}}
-
-let gisOk=false,pending=false;
-function gisReady(){
-  gisOk=true;
-  google.accounts.id.initialize({client_id:CONFIG.clientId,callback:r=>verify(r.credential),auto_select:true});
-  if(pending)loginUI();
-}
-function loginUI(){
-  show("login");
-  if(!gisOk){pending=true;return}
-  pending=false;
-  const b=$("gbtn");b.innerHTML="";
-  google.accounts.id.renderButton(b,{theme:"outline",size:"large",text:"signin_with",locale:"id",width:280});
-  google.accounts.id.prompt();
-}
-
-async function verify(cred){
-  show("load");
-  const p=jwt(cred)||{};
-  try{
-    const r=await fetch(CONFIG.api,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"me",idToken:cred})});
-    const j=await r.json();
-    if(j.ok){setCred(cred);$("lmsg").textContent="";dash(j.user)}
-    else if(j.error==="tidak_diizinkan"){clearCred();$("dmail").textContent=p.email||"";show("denied")}
-    else{clearCred();$("lmsg").textContent="Sesi tidak valid. Silakan masuk lagi.";loginUI()}
-  }catch(e){show("err")}
-}
-
-function dash(u){
-  const nama=u.nama||u.email;
-  $("av").textContent=nama.trim().charAt(0).toUpperCase();
-  $("who").textContent=nama;
-  $("role").textContent=ROLE[u.peran]||u.peran;
-  $("hello").textContent="Halo, "+nama.trim().split(" ")[0];
-  const a=APPS.filter(x=>x.peran.includes(u.peran));
-  $("apps").innerHTML=a.length?a.map(x=>x.segera
-    ?`<div class="app off"><h3>${esc(x.nama)}</h3><p>${esc(x.ket)}</p><span class="soon">Segera hadir</span></div>`
-    :`<a class="app" href="${esc(x.href)}"><h3>${esc(x.nama)}</h3><p>${esc(x.ket)}</p></a>`).join("")
-    :`<p class="mut">Belum ada aplikasi untuk peran Anda.</p>`;
-  show("dash");
-}
-
-function logout(){clearCred();if(gisOk)google.accounts.id.disableAutoSelect();$("lmsg").textContent="";loginUI()}
-$("out").onclick=logout;
-$("out2").onclick=logout;
-$("retry").onclick=start;
-
-function start(){
-  if(/ISI_/.test(CONFIG.clientId+CONFIG.api)){show("cfg");return}
-  const c=getCred();
-  c?verify(c):loginUI();
-}
-start();
-</script>
+<script src="shared/header.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer onload="gisReady()"></script>
 </body>
 </html>
