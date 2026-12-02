@@ -53,6 +53,9 @@ async function boot(){
 }
 
 /* ---------- Tampilan daftar ---------- */
+const KON={"Baik":"baik","Perlu perbaikan":"perbaikan","Rusak":"rusak","Tidak dipakai":"nonaktif"};
+const konTag=k=>`<span class="code kon ${KON[k]||"nonaktif"}">${esc(k)}</span>`;
+
 const fotoSrc=id=>id?"https://drive.google.com/thumbnail?id="+encodeURIComponent(id)+"&sz=w640":"";
 function render(){
   $("count").textContent=items.length+" perangkat tercatat";
