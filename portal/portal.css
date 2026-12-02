@@ -1,0 +1,34 @@
+:root{--bg:#F1F4F6;--card:#fff;--ink:#14222E;--mut:#5B6B78;--line:#D5DDE3;--acc:#0B7A75;--accfg:#fff;--tag:#FFE9B0;--tagfg:#5A3E00;--bad:#B3261E}
+@media (prefers-color-scheme:dark){:root{--bg:#0F171D;--card:#18232B;--ink:#E7EEF2;--mut:#93A4B0;--line:#2A3A45;--acc:#3CC0B8;--accfg:#06201E;--tag:#4A3A10;--tagfg:#FFE3A0;--bad:#FF8A80}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 22px;text-align:center;margin-top:10vh}
+.box h1{margin:0 0 6px;font-size:24px}
+.mut{color:var(--mut);font-size:14px}
+.btn{border:0;border-radius:8px;padding:11px 16px;background:var(--acc);color:var(--accfg);font:inherit;font-weight:600;cursor:pointer}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#gbtn{display:flex;justify-content:center;margin:22px 0 8px;min-height:44px}
+.err{color:var(--bad);font-size:14px;min-height:20px}
+.top{display:flex;align-items:center;gap:10px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.av{flex:none;width:38px;height:38px;border-radius:50%;background:var(--acc);color:var(--accfg);display:grid;place-items:center;font-weight:600}
+.who{flex:1;min-width:0}
+.who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.role{background:var(--tag);color:var(--tagfg);font-size:12px;padding:2px 8px;border-radius:10px;font-weight:500}
+h2{margin:0 0 4px;font-size:22px}
+.grid{display:grid;gap:12px;grid-template-columns:1fr;margin-top:18px}
+@media (min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+.app{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-height:110px}
+a.app:hover,a.app:focus-visible{border-color:var(--acc);outline:none}
+.app.off{opacity:.55}
+.app h3{margin:0 0 4px;font-size:17px}
+.app p{margin:0 0 8px;color:var(--mut);font-size:14px}
+.soon{font-size:12px;font-weight:500;color:var(--mut);border:1px solid var(--line);border-radius:10px;padding:2px 8px}
+code{background:var(--bg);padding:1px 5px;border-radius:4px}
+
+.logo-lg{display:block;width:96px;height:auto;margin:0 auto 10px}
+.inst{font-weight:600;font-size:13px;letter-spacing:.06em;color:var(--mut);margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.logo-sm{width:32px;height:32px;object-fit:contain}
+.brand span{font-weight:600;font-size:13px;letter-spacing:.04em}
