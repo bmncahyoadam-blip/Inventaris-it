@@ -1,4 +1,4 @@
-const CONFIG={clientId:"438829490752-a6jeuc33bdt8e0eigbh3aepd1jrnfkco.apps.googleusercontent.com",api:"https://script.google.com/macros/s/AKfycbx64oT2d5bFxSBXP7I1wH3plq9SBkLNs_HbNPFCZ-dA-R8qBlAtZdWrcdTMO9ZKJswdPg/exec"};
+
 const APPS=[
   {nama:"Inventaris IT",ket:"Catat perangkat, foto, lokasi, dan penanggung jawab.",href:"inventaris/",peran:["admin","teknisi"]},
   {nama:"Manajemen Pengguna",ket:"Tambah akun, ubah peran, dan atur status akses pengguna.",href:"pengguna/",peran:["admin"]},
