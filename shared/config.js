@@ -1,0 +1,1 @@
+const CONFIG={clientId:"438829490752-a6jeuc33bdt8e0eigbh3aepd1jrnfkco.apps.googleusercontent.com",api:"https://script.google.com/macros/s/AKfycbyPo7-vDfY6VRmMMGPctMwwphCL0YAljo7NXb0WDE-jrSaFnZottDBjbfzxYWZwu__Ezw/exec"};
