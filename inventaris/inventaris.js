@@ -1,4 +1,3 @@
-const CONFIG={clientId:"438829490752-a6jeuc33bdt8e0eigbh3aepd1jrnfkco.apps.googleusercontent.com",api:"https://script.google.com/macros/s/AKfycbx64oT2d5bFxSBXP7I1wH3plq9SBkLNs_HbNPFCZ-dA-R8qBlAtZdWrcdTMO9ZKJswdPg/exec"};
 const KEY="portal_cred";
 const ROLE={admin:"Admin",teknisi:"Teknisi",pelapor:"Pelapor"};
 const MSG={tidak_diizinkan:"Akun tidak terdaftar atau nonaktif.",peran_tidak_cukup:"Peran Anda tidak punya izin untuk aksi ini.",token_tidak_valid:"Sesi tidak valid.",sesi:"Sesi berakhir. Masuk lagi, lalu ulangi.",data_tidak_lengkap:"Data belum lengkap."};
