@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B7A75">
+<title>Manajemen Pengguna - Portal IT</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="pengguna.css">
+</head>
+<body>
+<div class="wrap">
+  <div id="app-header" data-app="Manajemen Pengguna" data-active=""></div>
+  <header class="pagehead">
+    <div><h1>Manajemen Pengguna</h1><p class="mut">Kelola akun yang dapat mengakses Portal IT.</p></div>
+    <button class="btn" id="add">+ Tambah pengguna</button>
+  </header>
+  <div class="toolbar"><input id="q" type="search" placeholder="Cari nama atau email"><button class="btn sec" id="reload">Muat ulang</button></div>
+  <div class="summary" id="summary"></div>
+  <div class="tablewrap"><table><thead><tr><th>Pengguna</th><th>Peran</th><th>Status</th><th>Terakhir masuk</th><th>Aksi</th></tr></thead><tbody id="rows"><tr><td colspan="5" class="mut">Memuat...</td></tr></tbody></table></div>
+</div>
+
+<div class="modal" id="modal" hidden><form class="panel" id="form">
+  <div class="panelhead"><h2 id="formtitle">Tambah pengguna</h2><button type="button" class="x" id="close">×</button></div>
+  <label for="email">Email Google</label><input id="email" type="email" required placeholder="nama@kemenimipas.go.id">
+  <p class="note" id="emailnote">Gunakan alamat email akun Google yang akan digunakan untuk masuk.</p>
+  <label for="nama">Nama pengguna</label><input id="nama" required maxlength="100" placeholder="Nama lengkap">
+  <label for="peran">Peran</label><select id="peran"><option value="admin">Admin</option><option value="teknisi">Teknisi</option><option value="pelapor">Pelapor</option></select>
+  <label for="aktif">Status akses</label><select id="aktif"><option value="Ya">Aktif</option><option value="Tidak">Nonaktif</option></select>
+  <div class="actions"><button type="button" class="btn sec" id="cancel">Batal</button><button class="btn" id="save" type="submit">Simpan pengguna</button></div>
+  <p class="error" id="err"></p>
+</form></div>
+<div class="toast" id="toast" hidden></div>
+<div class="lock" id="lock"><div class="lockbox"><h2 id="locktitle">Memeriksa akses...</h2><p class="mut" id="lockmsg"></p><a class="btn sec" href="../">Kembali ke Portal</a></div></div>
+<script src="../shared/header.js"></script>
+<script src="pengguna.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer onload="gisReady()"></script>
+</body>
+</html>
