@@ -1,4 +1,3 @@
-
 const KEY="portal_cred",$=id=>document.getElementById(id),esc=s=>String(s==null?"":s).replace(/[&<>\"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ROLE={admin:"Admin",teknisi:"Teknisi",pelapor:"Pelapor"};let users=[],me=null,editing="",gis=false,wantLogin=false,busy=false;
 function jwt(t){try{const b=t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");return JSON.parse(decodeURIComponent(atob(b).split("").map(c=>"%"+("00"+c.charCodeAt(0).toString(16)).slice(-2)).join("")))}catch(e){return null}}
